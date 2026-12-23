@@ -1,8 +1,8 @@
 /**
  * useArbeitszeitBuchenFlow — the plumbing of the flow « Arbeitszeit buchen », generated from the plan.
  *
- * Writes `arbeitszeiten`: asks `auftrag`, `mitarbeiter`, `datum`, `stunden`, `taetigkeit`.
-Writes `material` (only when the person fills it) SEVERAL times — one record per entry of `flow.lists.material`; the form is the editor of one entry: asks `auftrag`, `bezeichnung`, `menge`, `einzelpreis`.
+ * Writes `arbeitszeiten`: asks `datum`, `auftrag`, `stunden`, `taetigkeit`, `mitarbeiter`.
+Writes `material` (only when the person fills it) SEVERAL times — one record per entry of `flow.lists.material`; the form is the editor of one entry: asks `menge`, `auftrag`, `bezeichnung`, `einzelpreis`.
  * The hook OWNS: the form(s) with exactly these fields and the plan's required
  * ingredients, one record search per picked field (columns and filter from
  * the plan), and the submit plan with its fixed and derived values. A page
@@ -24,7 +24,7 @@ Writes `material` (only when the person fills it) SEVERAL times — one record p
  *   filled editor as one more entry and needs at least one entry.
  *
  *   const flow = useArbeitszeitBuchenFlow({
- *     steps: { auftrag: 3, mitarbeiter: 2, datum: 4, stunden: 4, taetigkeit: 4, bezeichnung: 5, menge: 5, einzelpreis: 5 },
+ *     steps: { auftrag: 3, mitarbeiter: 2, datum: 4, stunden: 4, taetigkeit: 4, menge: 5, bezeichnung: 5, einzelpreis: 5 },
  *     items: { auftrag: r => ({ id: r.id, title: fieldText(r, 'titel') }) },
  *   });
  *   <IntentWizardShell forms={flow.forms} draftKey={flow.draftKey} …>
@@ -34,7 +34,7 @@ Writes `material` (only when the person fills it) SEVERAL times — one record p
  *     <Bound form={flow.forms.arbeitszeiten} name="datum" />
  *     <Bound form={flow.forms.arbeitszeiten} name="stunden" />
  *     <Bound form={flow.forms.arbeitszeiten} name="taetigkeit" />
- *     <ListEntries list={flow.lists.material}><Bound form={flow.forms.material} name="bezeichnung" /><Bound form={flow.forms.material} name="menge" /><Bound form={flow.forms.material} name="einzelpreis" /></ListEntries>
+ *     <ListEntries list={flow.lists.material}><Bound form={flow.forms.material} name="menge" /><Bound form={flow.forms.material} name="bezeichnung" /><Bound form={flow.forms.material} name="einzelpreis" /></ListEntries>
  *     <StepNav onNext={() => flow.validateStep(n)} />
  *     {!flow.submit.done && <SummaryStep forms={flow.formList} submit={flow.submit} />}
  *     {flow.submit.result && <SuccessStep result={flow.submit.result} forms={flow.formList} submit={flow.submit} />}
@@ -127,19 +127,19 @@ function hasValues(form: StepForm, keys: readonly string[] = form.keys): boolean
 export function useArbeitszeitBuchenFlow(options: ArbeitszeitBuchenFlowOptions = {}) {
   const steps = { ...DEFAULT_STEPS, ...(options.steps ?? {}) } as Record<string, number>;
   const arbeitszeiten = useStepForm('arbeitszeiten', {
-    fields: ["auftrag", "mitarbeiter", "datum", "stunden", "taetigkeit"],
-    steps: only(steps, ["auftrag", "mitarbeiter", "datum", "stunden", "taetigkeit"]) as Record<string, number>,
-    initial: only(options.initial as FormValues | undefined, ["auftrag", "mitarbeiter", "datum", "stunden", "taetigkeit"]),
-    messages: only(options.messages as Record<string, string> | undefined, ["auftrag", "mitarbeiter", "datum", "stunden", "taetigkeit"]),
+    fields: ["datum", "auftrag", "stunden", "taetigkeit", "mitarbeiter"],
+    steps: only(steps, ["datum", "auftrag", "stunden", "taetigkeit", "mitarbeiter"]) as Record<string, number>,
+    initial: only(options.initial as FormValues | undefined, ["datum", "auftrag", "stunden", "taetigkeit", "mitarbeiter"]),
+    messages: only(options.messages as Record<string, string> | undefined, ["datum", "auftrag", "stunden", "taetigkeit", "mitarbeiter"]),
   });
   const material = useStepForm('material', {
-    fields: ["auftrag", "bezeichnung", "menge", "einzelpreis"],
-    steps: only(steps, ["auftrag", "bezeichnung", "menge", "einzelpreis"]) as Record<string, number>,
+    fields: ["menge", "auftrag", "bezeichnung", "einzelpreis"],
+    steps: only(steps, ["menge", "auftrag", "bezeichnung", "einzelpreis"]) as Record<string, number>,
     // created only when the person TYPES something (a pick this form carries does not begin it):
     // empty, it asks for nothing and has no answers
-    optional: ["bezeichnung", "menge", "einzelpreis"],
-    initial: only(options.initial as FormValues | undefined, ["auftrag", "bezeichnung", "menge", "einzelpreis"]),
-    messages: only(options.messages as Record<string, string> | undefined, ["auftrag", "bezeichnung", "menge", "einzelpreis"]),
+    optional: ["menge", "bezeichnung", "einzelpreis"],
+    initial: only(options.initial as FormValues | undefined, ["menge", "auftrag", "bezeichnung", "einzelpreis"]),
+    messages: only(options.messages as Record<string, string> | undefined, ["menge", "auftrag", "bezeichnung", "einzelpreis"]),
   });
   const [materialEntries, setMaterialEntries] = useState<ListEntry[]>(() => readJourneyExtra<ListEntry[]>('arbeitszeit-buchen', 'list:material') ?? []);
   useEffect(() => { writeJourneyExtra('arbeitszeit-buchen', 'list:material', materialEntries.length ? materialEntries : null); }, [materialEntries]);
@@ -213,7 +213,7 @@ export function useArbeitszeitBuchenFlow(options: ArbeitszeitBuchenFlowOptions =
     material_auftrag: { ...searches.material_auftrag, select: { ...searches.material_auftrag.select, create: false as boolean, hint: hintFor('material_auftrag', 'auftraege', {"conditions": [{"field": "status", "op": "in", "value": ["beauftragt", "in_arbeit"]}], "mode": "all"} as PickWhere | null) } },
   };
 
-  const materialFilled = hasValues(material, ["bezeichnung", "menge", "einzelpreis"]);
+  const materialFilled = hasValues(material, ["menge", "bezeichnung", "einzelpreis"]);
   // Lists — several records of one entity in one run („ein paar Termine“): the
   // editor form takes one entry at a time, `add()` validates it and puts it on
   // the list, the plan creates one record per entry (02.11.2026: the wish said
@@ -362,7 +362,7 @@ export function useArbeitszeitBuchenFlow(options: ArbeitszeitBuchenFlowOptions =
   /** Validate every field the wizard asks in step `n` — for StepNav.onNext. */
   const validateStep = (n: number): boolean =>
     formList.every(f => f.validate(f.keys.filter(k => steps[k] === n)))    // the list's step: a filled editor is taken as one more entry; at least one entry is needed
-    && (steps['auftrag'] !== n || (hasValues(material) ? lists.material.add() : materialEntries.length > 0 || material.validate()));
+    && (steps['menge'] !== n || (hasValues(material) ? lists.material.add() : materialEntries.length > 0 || material.validate()));
   const reset = () => { submit.reset(); formList.forEach(f => f.reset()); material.reset(); setMaterialEntries([]); };
 
   return {

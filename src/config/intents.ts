@@ -43,8 +43,8 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
-  { path: '/intents/auftrag-planen', label: { de: 'Auftrag planen', en: 'Plan job' }, icon: IconCalendarPlus, description: 'Einen Auftrag für einen Kunden mit Titel, Status, Zeitraum, Angebotssumme und zuständigem Mitarbeiter anlegen.' },
-  { path: '/intents/arbeitszeit-buchen', label: { de: 'Arbeitszeit buchen', en: 'Book working time' }, icon: IconClockPlus, description: 'Stunden eines Mitarbeiters auf einen laufenden Auftrag buchen, optional mit Material.' },
+  { path: '/intents/auftrag-planen', label: { de: 'Auftrag planen', en: 'Plan job' }, icon: IconCalendarPlus, description: { de: 'Einen Auftrag für einen Kunden mit Titel, Status, Zeitraum, Angebotssumme und zuständigem Mitarbeiter anlegen.', en: 'Create a job for a customer with title, status, period, quote amount, and responsible employee.' } },
+  { path: '/intents/arbeitszeit-buchen', label: { de: 'Arbeitszeit buchen', en: 'Book working time' }, icon: IconClockPlus, description: { de: 'Stunden eines Mitarbeiters auf einen laufenden Auftrag buchen, optional mit Material.', en: 'Log an employee\'s hours to an ongoing job, optionally with materials.' } },
   // </custom:intents>
 ];
 
@@ -64,5 +64,5 @@ export const INTENTS_PENDING = false;
  * pulsing "werden erstellt …" in every deployed Phase-1 bundle forever — no
  * code path redeploys Phase 1 without the flag (live 03.09.2026).
  */
-export const INTENTS_PENDING_SINCE: string | null = '2026-12-23T16:47:20+00:00';
+export const INTENTS_PENDING_SINCE: string | null = null;
 export const PENDING_MAX_MINUTES = 30;

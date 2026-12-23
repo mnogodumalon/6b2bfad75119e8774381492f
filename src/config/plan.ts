@@ -35,21 +35,21 @@ export const NOUNS: Record<string, { one: string; many: string }> = {
     "one": "Kunde",
     "many": "Kunden"
   },
-  "mitarbeiter": {
-    "one": "Mitarbeiter",
-    "many": "Mitarbeiter"
+  "material": {
+    "one": "Material",
+    "many": "Material"
   },
   "auftraege": {
     "one": "Auftrag",
     "many": "Aufträge"
   },
+  "mitarbeiter": {
+    "one": "Mitarbeiter",
+    "many": "Mitarbeiter"
+  },
   "arbeitszeiten": {
     "one": "Arbeitszeit",
     "many": "Arbeitszeiten"
-  },
-  "material": {
-    "one": "Material",
-    "many": "Material"
   }
 };
 

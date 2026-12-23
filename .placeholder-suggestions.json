@@ -1,16 +1,10 @@
 {
-  "KundenDialog.tsx": {
-    "kunde_vorname": "z. B. Anna",
-    "kunde_nachname": "z. B. Müller",
-    "email": "z. B. anna.mueller@beispiel.de",
-    "strasse": "z. B. Lindenstraße",
-    "hausnummer": "z. B. 12a",
-    "plz": "z. B. 80331",
-    "ort": "z. B. München"
-  },
-  "MitarbeiterDialog.tsx": {
-    "mitarbeiter_vorname": "z. B. Thomas",
-    "mitarbeiter_nachname": "z. B. Becker"
+  "ArbeitszeitenDialog.tsx": {
+    "auftrag": "Welcher Auftrag?",
+    "mitarbeiter": "Welcher Mitarbeiter?",
+    "datum": "Wann wurde gearbeitet?",
+    "stunden": "z. B. 7,5",
+    "taetigkeit": "z. B. Wände streichen"
   },
   "AuftraegeDialog.tsx": {
     "kunde": "Welcher Kunde?",
@@ -21,17 +15,23 @@
     "angebotssumme": "z. B. 4500",
     "mitarbeiter": "Wer ist zuständig?"
   },
-  "ArbeitszeitenDialog.tsx": {
-    "auftrag": "Welcher Auftrag?",
-    "mitarbeiter": "Welcher Mitarbeiter?",
-    "datum": "Wann wurde gearbeitet?",
-    "stunden": "z. B. 7,5",
-    "taetigkeit": "z. B. Wände streichen"
+  "KundenDialog.tsx": {
+    "kunde_vorname": "z. B. Anna",
+    "kunde_nachname": "z. B. Müller",
+    "email": "z. B. anna.mueller@beispiel.de",
+    "strasse": "z. B. Lindenstraße",
+    "hausnummer": "z. B. 12a",
+    "plz": "z. B. 80331",
+    "ort": "z. B. München"
   },
   "MaterialDialog.tsx": {
     "auftrag": "Welcher Auftrag?",
     "bezeichnung": "z. B. Dispersionsfarbe weiß 10 l",
     "menge": "z. B. 5",
     "einzelpreis": "z. B. 49,90"
+  },
+  "MitarbeiterDialog.tsx": {
+    "mitarbeiter_vorname": "z. B. Thomas",
+    "mitarbeiter_nachname": "z. B. Becker"
   }
 }

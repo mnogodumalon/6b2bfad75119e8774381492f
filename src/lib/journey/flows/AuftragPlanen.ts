@@ -1,7 +1,7 @@
 /**
  * useAuftragPlanenFlow — the plumbing of the flow « Auftrag planen », generated from the plan.
  *
- * Writes `auftraege`: asks `kunde`, `titel`, `beschreibung`, `status`, `startdatum`, `enddatum`, `angebotssumme`, `mitarbeiter`, `dringend`.
+ * Writes `auftraege`: asks `kunde`, `titel`, `status`, `dringend`, `enddatum`, `startdatum`, `mitarbeiter`, `beschreibung`, `angebotssumme`.
  * The hook OWNS: the form(s) with exactly these fields and the plan's required
  * ingredients, one record search per picked field (columns and filter from
  * the plan), and the submit plan with its fixed and derived values. A page
@@ -16,19 +16,19 @@
  *   messages  the sentence for an empty required field, per field
  *
  *   const flow = useAuftragPlanenFlow({
- *     steps: { kunde: 1, mitarbeiter: 2, titel: 3, beschreibung: 3, status: 3, startdatum: 3, enddatum: 3, angebotssumme: 3, dringend: 3 },
+ *     steps: { kunde: 1, mitarbeiter: 2, titel: 3, status: 3, dringend: 3, enddatum: 3, startdatum: 3, beschreibung: 3, angebotssumme: 3 },
  *     items: { kunde: r => ({ id: r.id, title: fieldText(r, 'kunde_vorname') }) },
  *   });
  *   <IntentWizardShell forms={flow.forms} draftKey={flow.draftKey} …>
  *     <EntitySelectStep {...flow.picks.kunde.select} {...flow.pick('kunde')} />
  *     <EntitySelectStep {...flow.picks.mitarbeiter.select} {...flow.pick('mitarbeiter')} />
  *     <Bound form={flow.forms.auftraege} name="titel" />
- *     <Bound form={flow.forms.auftraege} name="beschreibung" />
  *     <Bound form={flow.forms.auftraege} name="status" />
- *     <Bound form={flow.forms.auftraege} name="startdatum" />
- *     <Bound form={flow.forms.auftraege} name="enddatum" />
- *     <Bound form={flow.forms.auftraege} name="angebotssumme" />
  *     <Bound form={flow.forms.auftraege} name="dringend" />
+ *     <Bound form={flow.forms.auftraege} name="enddatum" />
+ *     <Bound form={flow.forms.auftraege} name="startdatum" />
+ *     <Bound form={flow.forms.auftraege} name="beschreibung" />
+ *     <Bound form={flow.forms.auftraege} name="angebotssumme" />
  *     <StepNav onNext={() => flow.validateStep(n)} />
  *     {!flow.submit.done && <SummaryStep forms={flow.formList} submit={flow.submit} />}
  *     {flow.submit.result && <SuccessStep result={flow.submit.result} forms={flow.formList} submit={flow.submit} />}
@@ -115,10 +115,10 @@ function hasValues(form: StepForm, keys: readonly string[] = form.keys): boolean
 export function useAuftragPlanenFlow(options: AuftragPlanenFlowOptions = {}) {
   const steps = { ...DEFAULT_STEPS, ...(options.steps ?? {}) } as Record<string, number>;
   const auftraege = useStepForm('auftraege', {
-    fields: ["kunde", "titel", "beschreibung", "status", "startdatum", "enddatum", "angebotssumme", "mitarbeiter", "dringend"],
-    steps: only(steps, ["kunde", "titel", "beschreibung", "status", "startdatum", "enddatum", "angebotssumme", "mitarbeiter", "dringend"]) as Record<string, number>,
-    initial: only(options.initial as FormValues | undefined, ["kunde", "titel", "beschreibung", "status", "startdatum", "enddatum", "angebotssumme", "mitarbeiter", "dringend"]),
-    messages: only(options.messages as Record<string, string> | undefined, ["kunde", "titel", "beschreibung", "status", "startdatum", "enddatum", "angebotssumme", "mitarbeiter", "dringend"]),
+    fields: ["kunde", "titel", "status", "dringend", "enddatum", "startdatum", "mitarbeiter", "beschreibung", "angebotssumme"],
+    steps: only(steps, ["kunde", "titel", "status", "dringend", "enddatum", "startdatum", "mitarbeiter", "beschreibung", "angebotssumme"]) as Record<string, number>,
+    initial: only(options.initial as FormValues | undefined, ["kunde", "titel", "status", "dringend", "enddatum", "startdatum", "mitarbeiter", "beschreibung", "angebotssumme"]),
+    messages: only(options.messages as Record<string, string> | undefined, ["kunde", "titel", "status", "dringend", "enddatum", "startdatum", "mitarbeiter", "beschreibung", "angebotssumme"]),
   });
   const forms: AuftragPlanenForms = { auftraege };
   // the editor of a list is not a record of its own: the review and the success
@@ -189,12 +189,12 @@ export function useAuftragPlanenFlow(options: AuftragPlanenFlowOptions = {}) {
       return raw;
     };
     { const v = linkedParams.get('titel'); if (v !== null && isEmptyValue(auftraege.get('titel'))) (auftraege.set as (k: string, v: unknown) => void)('titel', coerce(auftraege, 'titel', v)); }
-    { const v = linkedParams.get('beschreibung'); if (v !== null && isEmptyValue(auftraege.get('beschreibung'))) (auftraege.set as (k: string, v: unknown) => void)('beschreibung', coerce(auftraege, 'beschreibung', v)); }
     { const v = linkedParams.get('status'); if (v !== null && isEmptyValue(auftraege.get('status'))) (auftraege.set as (k: string, v: unknown) => void)('status', coerce(auftraege, 'status', v)); }
-    { const v = linkedParams.get('startdatum'); if (v !== null && isEmptyValue(auftraege.get('startdatum'))) (auftraege.set as (k: string, v: unknown) => void)('startdatum', coerce(auftraege, 'startdatum', v)); }
-    { const v = linkedParams.get('enddatum'); if (v !== null && isEmptyValue(auftraege.get('enddatum'))) (auftraege.set as (k: string, v: unknown) => void)('enddatum', coerce(auftraege, 'enddatum', v)); }
-    { const v = linkedParams.get('angebotssumme'); if (v !== null && isEmptyValue(auftraege.get('angebotssumme'))) (auftraege.set as (k: string, v: unknown) => void)('angebotssumme', coerce(auftraege, 'angebotssumme', v)); }
     { const v = linkedParams.get('dringend'); if (v !== null && isEmptyValue(auftraege.get('dringend'))) (auftraege.set as (k: string, v: unknown) => void)('dringend', coerce(auftraege, 'dringend', v)); }
+    { const v = linkedParams.get('enddatum'); if (v !== null && isEmptyValue(auftraege.get('enddatum'))) (auftraege.set as (k: string, v: unknown) => void)('enddatum', coerce(auftraege, 'enddatum', v)); }
+    { const v = linkedParams.get('startdatum'); if (v !== null && isEmptyValue(auftraege.get('startdatum'))) (auftraege.set as (k: string, v: unknown) => void)('startdatum', coerce(auftraege, 'startdatum', v)); }
+    { const v = linkedParams.get('beschreibung'); if (v !== null && isEmptyValue(auftraege.get('beschreibung'))) (auftraege.set as (k: string, v: unknown) => void)('beschreibung', coerce(auftraege, 'beschreibung', v)); }
+    { const v = linkedParams.get('angebotssumme'); if (v !== null && isEmptyValue(auftraege.get('angebotssumme'))) (auftraege.set as (k: string, v: unknown) => void)('angebotssumme', coerce(auftraege, 'angebotssumme', v)); }
     {
       const cur = forms.auftraege.get('kunde');
       const fromLink = linkedParams.get('kunde');

@@ -59,21 +59,21 @@ createRecordUrl from the service. Note the lowercase `l` in the service path.
   ◈ rolle → choice (3 options, ChoiceGroup)
   ⚙ getMitarbeiter() · getMitarbeiterEntry(id) · createMitarbeiterEntry(fields) · updateMitarbeiterEntry(id, fields) · deleteMitarbeiterEntry(id) · queryMitarbeiter({ filter, orderby, limit, offset, fields }) · countMitarbeiter(filter?)
 - Aufträge (auftraege): kunde!^[applookup/select], titel!^[string/text], beschreibung^[string/textarea], status!^[lookup/select: anfrage|angebot|beauftragt|in_arbeit|abgeschlossen], startdatum^[date/date], enddatum[date/date], angebotssumme[number] "Angebotssumme in Euro", mitarbeiter[applookup/select] "Zuständiger Mitarbeiter", dringend[bool]
-  ≡ 3 records at build time
+  ≡ 4 records at build time
   ◈ startdatum+enddatum → range candidate — YOU decide in .intents-staging/occupancy.json whether it is a stay, which applookup is the booked resource, which status keys do not occupy (AvailabilityRangePicker, form.range; blocked = occupancyFor()) · status → choice (5 options, ChoiceGroup) · kunde → record (kunden, EntitySelectStep) · mitarbeiter → record (mitarbeiter, EntitySelectStep)
   ⚙ getAuftraege() · getAuftraegeEntry(id) · createAuftraegeEntry(fields) · updateAuftraegeEntry(id, fields) · deleteAuftraegeEntry(id) · queryAuftraege({ filter, orderby, limit, offset, fields }) · countAuftraege(filter?)
   ✚ EnrichedAuftraege adds ONLY kundeName, mitarbeiterName — via enrichAuftraege(auftraege, { kundenMap, mitarbeiterMap }), all maps required
   → kunde links to app_id 6b2bfab90808a75b22279b65
   → mitarbeiter links to app_id 6b2bfabef43b40f85945e8b4
 - Arbeitszeiten (arbeitszeiten): auftrag!^[applookup/select], mitarbeiter!^[applookup/select], datum!^[date/date], stunden!^[number], taetigkeit^[string/text]
-  ≡ 3 records at build time
+  ≡ 4 records at build time
   ◈ auftrag → record (auftraege, EntitySelectStep) · mitarbeiter → record (mitarbeiter, EntitySelectStep)
   ⚙ getArbeitszeiten() · getArbeitszeitenEntry(id) · createArbeitszeitenEntry(fields) · updateArbeitszeitenEntry(id, fields) · deleteArbeitszeitenEntry(id) · queryArbeitszeiten({ filter, orderby, limit, offset, fields }) · countArbeitszeiten(filter?)
   ✚ EnrichedArbeitszeiten adds ONLY auftragName, mitarbeiterName — via enrichArbeitszeiten(arbeitszeiten, { auftraegeMap, mitarbeiterMap }), all maps required
   → auftrag links to app_id 6b2bfabfb78f841cbb0bdcc5
   → mitarbeiter links to app_id 6b2bfabef43b40f85945e8b4
 - Material (material): auftrag!^[applookup/select], bezeichnung!^[string/text], menge!^[number], einzelpreis^[number] "Einzelpreis in Euro"
-  ≡ 3 records at build time
+  ≡ 4 records at build time
   ◈ auftrag → record (auftraege, EntitySelectStep)
   ⚙ getMaterial() · getMaterialEntry(id) · createMaterialEntry(fields) · updateMaterialEntry(id, fields) · deleteMaterialEntry(id) · queryMaterial({ filter, orderby, limit, offset, fields }) · countMaterial(filter?)
   ✚ EnrichedMaterial adds ONLY auftragName — via enrichMaterial(material, { auftraegeMap }), all maps required
