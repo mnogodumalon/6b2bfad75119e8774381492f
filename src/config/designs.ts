@@ -71,7 +71,34 @@ export interface EntryDesign {
 }
 
 /** slug → the design of an ENTRY page. Empty when the plan has no such page. */
-export const ENTRY_DESIGNS: Record<string, EntryDesign> = {};
+export const ENTRY_DESIGNS: Record<string, EntryDesign> = {
+  "malerarbeiten-anfrage": {
+    "head": "plain",
+    "eyebrow": "",
+    "lead": "Sagen Sie uns kurz, was gestrichen werden soll, und wann es losgehen darf. Wir melden uns mit einem Angebot.",
+    "facts": [],
+    "subject": "card",
+    "question": "Was soll gestrichen werden?",
+    "fields": [
+      "beschreibung",
+      "startdatum"
+    ],
+    "labels": {
+      "beschreibung": "Was soll gestrichen werden?",
+      "startdatum": "Wunsch-Startdatum"
+    },
+    "placeholders": {
+      "beschreibung": "z. B. Wohnzimmer und Flur, ca. 45 m², Wände weiß"
+    },
+    "send": "Anfrage senden",
+    "thanks": "Danke, Ihre Anfrage ist bei uns angekommen.",
+    "another": "Weitere Anfrage stellen",
+    "code": "hide",
+    "entries": "hidden",
+    "steps": [],
+    "review": false
+  }
+};
 
 /** How a page visitors only READ looks (shape `list`: a directory, a map, the dates). Decided by the plan's
  *  design call, held against the page's columns before the code (`page_hooks.list_design`). */
@@ -156,7 +183,20 @@ export interface PageSection {
 }
 
 /** slug → the page's sections, in drawing order. Empty when no page is designed. */
-export const PAGE_SECTIONS: Record<string, PageSection[]> = {};
+export const PAGE_SECTIONS: Record<string, PageSection[]> = {
+  "malerarbeiten-anfrage": [
+    {
+      "type": "fields",
+      "source": "kunden",
+      "role": "parent"
+    },
+    {
+      "type": "fields",
+      "source": "auftraege",
+      "role": "main"
+    }
+  ]
+};
 
 /** slug → the page's blocks, in drawing order. */
 const MAIN_BLOCKS: Record<string, DesignBlock[]> = {

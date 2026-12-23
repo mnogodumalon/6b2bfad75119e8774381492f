@@ -1,4 +1,45 @@
 {
   "version": 1,
-  "pages": []
+  "pages": [
+    {
+      "slug": "malerarbeiten-anfrage",
+      "component": "designed/MalerarbeitenAnfrage",
+      "title": "Malerarbeiten anfrage",
+      "endpoints": [
+        {
+          "entity": "kunden",
+          "op": "create",
+          "fields": [
+            "email",
+            "telefon",
+            "kunde_vorname",
+            "kunde_nachname"
+          ],
+          "typed": [
+            "email",
+            "telefon",
+            "kunde_vorname"
+          ]
+        },
+        {
+          "entity": "auftraege",
+          "op": "create",
+          "fields": [
+            "kunde",
+            "startdatum",
+            "beschreibung"
+          ],
+          "preset_fields": {
+            "titel": "Malerarbeiten-Anfrage",
+            "status": "anfrage"
+          },
+          "main": true,
+          "typed": [
+            "startdatum",
+            "beschreibung"
+          ]
+        }
+      ]
+    }
+  ]
 }
