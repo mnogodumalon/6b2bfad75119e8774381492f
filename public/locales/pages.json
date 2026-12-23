@@ -1,0 +1,30 @@
+{
+  "pages": {
+    "en": {
+      "Aktuell ist kein Auftrag offen — Zeit für den nächsten Kunden.": "No open jobs at the moment — time for the next customer.",
+      "Arbeitszeit buchen": "Log working time",
+      "Auftrag anlegen": "Create job",
+      "Auftrag planen": "Schedule job",
+      "Diese Woche": "This week",
+      "Diese Woche ist nichts eingeplant — {0} warten noch.": "Nothing is scheduled this week — {0} still waiting.",
+      "Diese Woche laufen die Aufträge von {0}.": "This week, the jobs of {0} are running.",
+      "Diese Woche läuft kein Auftrag.": "No jobs running this week.",
+      "Dringend": "Urgent",
+      "Ersten öffnen": "Open first",
+      "Laufen diese Woche": "Running this week",
+      "Nicht dringend": "Not urgent",
+      "Noch keine Arbeitszeit gebucht.": "No working time logged yet.",
+      "Ohne Auftrag": "No job",
+      "Ohne Kunde": "No customer",
+      "Ohne Mitarbeiter": "No employee",
+      "Ohne Starttermin": "No start date",
+      "Ohne Titel": "Untitled",
+      "Zuletzt gebuchte Arbeitszeiten": "Recently logged working times",
+      "aktuell „{0}“": "currently \"{0}\"",
+      "dringend": "urgent",
+      "{0} — als dringend markiert": "{0} — marked as urgent",
+      "{0} — nicht mehr dringend": "{0} — no longer urgent"
+    }
+  },
+  "v": 1
+}
