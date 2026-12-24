@@ -132,7 +132,7 @@ export function Combobox({
         disabled={disabled}
         aria-invalid={invalid || undefined}
         onClick={() => !disabled && setOpen(o => !o)}
-        data-field=""
+        data-klar-field=""
         className={`klar-input-field flex max-sm:h-12 w-full items-center gap-2 text-left disabled:cursor-not-allowed disabled:text-muted-foreground${invalid ? ' border-destructive' : ''}`}
       >
         {selected ? (

@@ -814,7 +814,7 @@ if (gridIdx >= 0) {
   // 27c. 26.11.2026: the plan's public pages have BOUND components (widgets/JoinQr) — a hand-named
   // entity or slug is how a QR asked for a page that has no link to that entity. A warning: an
   // overview written before the bound components must not block its next change.
-  const JOIN_PAGES = [];
+  const JOIN_PAGES = [{"component": "MalerarbeitenAnfrageQr", "hook": "useMalerarbeitenAnfrageLink", "slug": "malerarbeiten-anfrage", "entity": null}];
   if (JOIN_PAGES.length) {
     const byHand = [];
     for (const file of files) {

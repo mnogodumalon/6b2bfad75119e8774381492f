@@ -184,12 +184,12 @@
     [data-slot="button"] {
       min-height: 2.75rem;
     }
-    /* an icon button stays as wide as it is high */
-    [data-slot="button"][data-icon] {
+    /* … and as wide: an icon button, and a text button whose word is short („OK“, „Kurz“) */
+    [data-slot="button"] {
       min-width: 2.75rem;
     }
     /* a field is a touch target too (the DS's field hugs its text: 37px) */
-    [data-slot="input"], [data-slot="select-trigger"], [data-field] {
+    [data-slot="input"], [data-slot="select-trigger"], [data-klar-field] {
       min-height: 2.75rem;
     }
   }
@@ -681,11 +681,11 @@ la-drawer:not(:defined) {
 /* Klar DS (`.klar-input-field:focus`): a field shows no ring — its border darkens to
  * `color-border-default-primary`. A field in error keeps its red border. */
 :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="file"]),
-    textarea, select, [data-slot="select-trigger"], [data-field]):focus-visible {
+    textarea, select, [data-slot="select-trigger"], [data-klar-field]):focus-visible {
   outline: none;
 }
 :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="file"]),
-    textarea, select, [data-slot="select-trigger"], [data-field]):focus-visible:not([aria-invalid="true"]) {
+    textarea, select, [data-slot="select-trigger"], [data-klar-field]):focus-visible:not([aria-invalid="true"]) {
   border-color: var(--field-focus);
 }
 /* One scrim under every modal: `color-background-disabled-overlay`, no blur. The base template's

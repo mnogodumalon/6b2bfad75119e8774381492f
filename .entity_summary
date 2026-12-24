@@ -52,14 +52,14 @@ There is NO `@/config/appIds`, no `@/config/lookupOptions` and no
 createRecordUrl from the service. Note the lowercase `l` in the service path.
 
 - Kunden (kunden): kunde_vorname!^[string/text] "Vorname", kunde_nachname!^[string/text] "Nachname", email^[string/email] "E-Mail", telefon^[string/tel], strasse^[string/text], hausnummer[string/text], plz[string/text] "Postleitzahl", ort[string/text]
-  ≡ 3 records at build time
+  ≡ 4 records at build time
   ⚙ getKunden() · getKundenEntry(id) · createKundenEntry(fields) · updateKundenEntry(id, fields) · deleteKundenEntry(id) · queryKunden({ filter, orderby, limit, offset, fields }) · countKunden(filter?)
 - Mitarbeiter (mitarbeiter): mitarbeiter_vorname!^[string/text] "Vorname", mitarbeiter_nachname!^[string/text] "Nachname", rolle!^[lookup/radio: meister|geselle|azubi]
   ≡ 3 records at build time
   ◈ rolle → choice (3 options, ChoiceGroup)
   ⚙ getMitarbeiter() · getMitarbeiterEntry(id) · createMitarbeiterEntry(fields) · updateMitarbeiterEntry(id, fields) · deleteMitarbeiterEntry(id) · queryMitarbeiter({ filter, orderby, limit, offset, fields }) · countMitarbeiter(filter?)
 - Aufträge (auftraege): kunde!^[applookup/select], titel!^[string/text], beschreibung^[string/textarea], status!^[lookup/select: anfrage|angebot|beauftragt|in_arbeit|abgeschlossen], startdatum^[date/date], enddatum[date/date], angebotssumme[number] "Angebotssumme in Euro", mitarbeiter[applookup/select] "Zuständiger Mitarbeiter", dringend[bool]
-  ≡ 4 records at build time
+  ≡ 5 records at build time
   ◈ startdatum+enddatum → range candidate — YOU decide in .intents-staging/occupancy.json whether it is a stay, which applookup is the booked resource, which status keys do not occupy (AvailabilityRangePicker, form.range; blocked = occupancyFor()) · status → choice (5 options, ChoiceGroup) · kunde → record (kunden, EntitySelectStep) · mitarbeiter → record (mitarbeiter, EntitySelectStep)
   ⚙ getAuftraege() · getAuftraegeEntry(id) · createAuftraegeEntry(fields) · updateAuftraegeEntry(id, fields) · deleteAuftraegeEntry(id) · queryAuftraege({ filter, orderby, limit, offset, fields }) · countAuftraege(filter?)
   ✚ EnrichedAuftraege adds ONLY kundeName, mitarbeiterName — via enrichAuftraege(auftraege, { kundenMap, mitarbeiterMap }), all maps required

@@ -21,7 +21,7 @@ let pagesPromise: Promise<PublicPagesConfig | null> | null = null;
 
 /** The slugs of the PLAN's public pages (generated). A slug named here is a page the plan orders —
  *  also one the build did not make (UNBUILT_SLUGS): no other page ever falls back to it. */
-const PLAN_SLUGS: readonly string[] = [];
+const PLAN_SLUGS: readonly string[] = ["malerarbeiten-anfrage"];
 /** Planned pages the build did NOT make (their design was invalid twice): never a link, never a
  *  fallback away from them to another page — the place says that the page was not built. */
 const UNBUILT_SLUGS: readonly string[] = [];

@@ -170,7 +170,7 @@ export function DatePicker({
           type="button"
           aria-invalid={invalid || undefined}
           style={{ minWidth: 0 }}
-          data-field=""
+          data-klar-field=""
           className={`klar-input-field flex max-sm:h-11 w-full min-w-0 max-w-full items-center gap-2 text-left${invalid ? ' border-destructive' : ''}`}
         >
           {mode === 'datetime'

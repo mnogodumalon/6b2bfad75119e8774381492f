@@ -503,7 +503,7 @@ export function KanbanWidget(props: KanbanWidgetProps) {
                       onClick={() => { if (dnd.consumeClick()) return; toggleCollapsed(col.key); }}
                       aria-expanded={true}
                       aria-label={KB[i18nLocale].collapseColumn(columnAriaLabel(col))}
-                      className="shrink-0 rounded-sm p-0.5 max-sm:p-2 text-muted-foreground transition-colors hover:bg-card hover:text-foreground"
+                      className="shrink-0 rounded-sm p-0.5 max-sm:p-3 text-muted-foreground transition-colors hover:bg-card hover:text-foreground"
                     >
                       <IconChevronsLeft className="h-3.5 w-3.5 max-sm:h-5 max-sm:w-5" />
                     </button>

@@ -1981,9 +1981,9 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
           "status": {
             "anfrage": "Inquiry",
             "angebot": "Quote",
-            "beauftragt": "Commissioned",
-            "in_arbeit": "In Progress",
-            "abgeschlossen": "Completed"
+            "beauftragt": "commissioned",
+            "in_arbeit": "in progress",
+            "abgeschlossen": "completed"
           }
         }
       },
