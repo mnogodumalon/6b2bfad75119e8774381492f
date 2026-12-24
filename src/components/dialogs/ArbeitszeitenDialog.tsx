@@ -200,7 +200,11 @@ export function ArbeitszeitenDialog({ open, onClose, onSubmit, defaultValues, re
 
   useEffect(() => {
     if (open) {
-      setFields(applyDefaults({ ...(recordId ? {} : normalizeDefaults(PLAN_CREATE_PRESETS)), ...(normalizedDefaults ?? {}) }, formEnhancements.defaults) as Partial<Arbeitszeiten['fields']>);
+      // EDIT shows the record as it is stored: a default is a suggestion for a NEW record. Filled into an
+      // empty field of an existing one it was written back on save (an order without an end date got today + 14).
+      setFields((recordId
+        ? { ...(normalizedDefaults ?? {}) }
+        : applyDefaults({ ...normalizeDefaults(PLAN_CREATE_PRESETS), ...(normalizedDefaults ?? {}) }, formEnhancements.defaults)) as Partial<Arbeitszeiten['fields']>);
       setPreview(null);
       setScanSuccess(false);
       setAiText('');

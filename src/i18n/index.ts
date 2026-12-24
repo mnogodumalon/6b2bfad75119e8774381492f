@@ -1930,7 +1930,7 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
     }
   },
   "en": {
-    "appgroup": "Painting Business Order Management",
+    "appgroup": "Painting Company Order Management",
     "apps": {
       "kunden": {
         "name": "Customers",
@@ -1981,9 +1981,9 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
           "status": {
             "anfrage": "Inquiry",
             "angebot": "Quote",
-            "beauftragt": "commissioned",
-            "in_arbeit": "in progress",
-            "abgeschlossen": "completed"
+            "beauftragt": "Commissioned",
+            "in_arbeit": "In Progress",
+            "abgeschlossen": "Completed"
           }
         }
       },

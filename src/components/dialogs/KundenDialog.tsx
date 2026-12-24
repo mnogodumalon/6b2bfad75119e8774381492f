@@ -128,7 +128,11 @@ export function KundenDialog({ open, onClose, onSubmit, defaultValues, recordId,
 
   useEffect(() => {
     if (open) {
-      setFields(applyDefaults({ ...(recordId ? {} : normalizeDefaults(PLAN_CREATE_PRESETS)), ...(normalizedDefaults ?? {}) }, formEnhancements.defaults) as Partial<Kunden['fields']>);
+      // EDIT shows the record as it is stored: a default is a suggestion for a NEW record. Filled into an
+      // empty field of an existing one it was written back on save (an order without an end date got today + 14).
+      setFields((recordId
+        ? { ...(normalizedDefaults ?? {}) }
+        : applyDefaults({ ...normalizeDefaults(PLAN_CREATE_PRESETS), ...(normalizedDefaults ?? {}) }, formEnhancements.defaults)) as Partial<Kunden['fields']>);
       setPreview(null);
       setScanSuccess(false);
       setAiText('');
